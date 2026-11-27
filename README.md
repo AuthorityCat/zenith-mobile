@@ -1,6 +1,7 @@
 # Zenith Mobile — 把 ZenithProxy 装进手机
 
-> **QQ 群：1137754644** —— 安装包、版本更新、使用问题都在这。进群先看群公告。
+> **QQ 群：1137754644** —— 安装包在群文件，问题也在这问。
+> 源码就是本仓库，编译好的 APK 在 Releases 页。
 
 把 [rfresh2/ZenithProxy](https://github.com/rfresh2/ZenithProxy) 包成一个 Android APK：
 一键装运行环境、一键启动、实时看它吃了多少 CPU / 内存、随时改目标服务器和 MC 协议版本。
@@ -422,14 +423,15 @@ app/src/main/
 
 ## 许可
 
-本项目自己写的部分（Android 外壳、界面、内置桥接插件）以 **MIT** 发布，见 [LICENSE](LICENSE)。
+**AGPL-3.0**，全文见 [LICENSE](LICENSE)。
 
-有两件事要说清楚：
+为什么不是 MIT：这个 APK 里打包了 ZenithProxy 本体，而它自己的许可就是 **AGPL-3.0**
+（[rfresh2/ZenithProxy](https://github.com/rfresh2/ZenithProxy)）。AGPL 要求分发二进制时
+提供完整对应源码，所以整个项目按 AGPL-3.0 走 —— 改了再分发也一样要开源。
 
-- **仓库不含 ZenithProxy 本体**。jar 从上游 releases 自行下载，它有自己的许可，
-  用之前先看 [rfresh2/ZenithProxy](https://github.com/rfresh2/ZenithProxy)。
-- **仓库不含 JRE**。OpenJDK 是 GPLv2 + Classpath Exception，由 `tools/pack-runtime.sh`
-  从 Termux 源自己组装。
+- **仓库不含 ZenithProxy 本体**：jar 从上游 releases 自行下载，打包前自己放进去。
+- **仓库不含 JRE**：OpenJDK 是 GPLv2 + Classpath Exception，由 `tools/pack-runtime.sh`
+  从 Termux 源组装；分发 APK 时建议同时给出这部分的源码获取方式。
 - 仓库里**没有签名私钥**：`keystore/`、`local.properties` 都在 `.gitignore` 里。
 
 ## 反馈
@@ -464,7 +466,7 @@ PR 也欢迎 —— 各家 ROM 的后台保活和状态栏行为差别很大，�
 - **抽屉动效**：三条杠改为自绘，点开时上下两条收拢并转成叉、中间那条淡出，
   跟着手指进度走；菜单项从左侧错开滑入，往回拉会原路退回。
 - **准备开源**：签名口令移出 `build.gradle.kts`（改从 `local.properties` 读），
-  补 `.gitignore` 排除 keystore / 运行环境二进制 / 构建产物，加 MIT `LICENSE`。
+  补 `.gitignore` 排除 keystore / 运行环境二进制 / 构建产物，许可证用 AGPL-3.0。
 
 **1.0.0（首个对外发布版）**
 

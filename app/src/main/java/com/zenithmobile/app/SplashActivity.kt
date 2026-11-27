@@ -26,8 +26,9 @@ class SplashActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val card = UiStyle.isCard(this)
         val logo = SplashLogoView(this).apply {
-            setBackgroundColor(if (UiStyle.isCard(this)) Color.rgb(244, 245, 247) else Color.rgb(11, 15, 20))
+            setBackgroundColor(if (card) Color.rgb(244, 245, 247) else Color.rgb(11, 15, 20))
             onLaunch = { go() }
         }
         setContentView(logo)

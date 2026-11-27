@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="?attr/zBg"
     android:fillViewport="true">
 
     <LinearLayout
@@ -27,7 +27,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:gravity="center"
                 android:text="←"
-                android:textColor="@color/text"
+                android:textColor="?attr/zText"
                 android:textSize="22sp" />
 
             <TextView
@@ -36,7 +36,7 @@
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
                 android:text="通知"
-                android:textColor="@color/text"
+                android:textColor="?attr/zText"
                 android:textSize="19sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -46,7 +46,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="登录验证码 / 上下线 / 排队 → 推到手机外面"
-            android:textColor="@color/text_dim"
+            android:textColor="?attr/zTextDim"
             android:textSize="12sp" />
 
         <!-- ============ 推送渠道 ============ -->
@@ -63,7 +63,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="开启外部推送"
-                android:textColor="@color/text"
+                android:textColor="?attr/zText"
                 android:textSize="14sp" />
 
             <TextView
@@ -71,7 +71,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="先挑一个渠道，下面只会出现它需要的格子。"
-                android:textColor="@color/text_dim"
+                android:textColor="?attr/zTextDim"
                 android:textSize="11sp" />
 
             <Spinner
@@ -91,7 +91,7 @@
                 android:background="@drawable/bg_input"
                 android:lineSpacingExtra="3dp"
                 android:padding="10dp"
-                android:textColor="@color/text_dim"
+                android:textColor="?attr/zTextDim"
                 android:textSize="11sp" />
 
             <!-- 注意：hint 必须短，长 hint 浮起来会和输入内容叠在一起 -->
@@ -101,15 +101,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:hint="地址"
-                app:boxBackgroundColor="#0F151C"
-                app:boxStrokeColor="@color/accent">
+                app:boxBackgroundColor="?attr/zInput"
+                app:boxStrokeColor="?attr/zAccent">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etNotifyUrl"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textUri"
-                    android:textColor="@color/text"
+                    android:textColor="?attr/zText"
                     android:textSize="13sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -118,7 +118,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/text_dim"
+                android:textColor="?attr/zTextDim"
                 android:textSize="10.5sp" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -127,15 +127,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:hint="目标"
-                app:boxBackgroundColor="#0F151C"
-                app:boxStrokeColor="@color/accent">
+                app:boxBackgroundColor="?attr/zInput"
+                app:boxStrokeColor="?attr/zAccent">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etNotifyTarget"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="text"
-                    android:textColor="@color/text"
+                    android:textColor="?attr/zText"
                     android:textSize="13sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -144,7 +144,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/text_dim"
+                android:textColor="?attr/zTextDim"
                 android:textSize="10.5sp" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -153,15 +153,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:hint="凭证"
-                app:boxBackgroundColor="#0F151C"
-                app:boxStrokeColor="@color/accent">
+                app:boxBackgroundColor="?attr/zInput"
+                app:boxStrokeColor="?attr/zAccent">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etNotifyToken"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="text"
-                    android:textColor="@color/text"
+                    android:textColor="?attr/zText"
                     android:textSize="13sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -170,7 +170,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/text_dim"
+                android:textColor="?attr/zTextDim"
                 android:textSize="10.5sp" />
 
             <LinearLayout
@@ -189,7 +189,7 @@
                     android:text="发一条测试"
                     android:textSize="13sp"
                     app:cornerRadius="12dp"
-                    app:strokeColor="@color/card_stroke" />
+                    app:strokeColor="?attr/zStroke" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnScanOneBot"
@@ -203,7 +203,7 @@
                     android:textSize="13sp"
                     android:visibility="gone"
                     app:cornerRadius="12dp"
-                    app:strokeColor="@color/card_stroke" />
+                    app:strokeColor="?attr/zStroke" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -221,7 +221,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="要推的事件："
-                android:textColor="@color/text_dim"
+                android:textColor="?attr/zTextDim"
                 android:textSize="11sp" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
@@ -230,7 +230,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="登录验证码"
-                android:textColor="@color/text"
+                android:textColor="?attr/zText"
                 android:textSize="13sp" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
@@ -238,7 +238,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="连上服务器"
-                android:textColor="@color/text"
+                android:textColor="?attr/zText"
                 android:textSize="13sp" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
@@ -246,7 +246,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="断开 / 掉线"
-                android:textColor="@color/text"
+                android:textColor="?attr/zText"
                 android:textSize="13sp" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
@@ -254,7 +254,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="排队进度"
-                android:textColor="@color/text"
+                android:textColor="?attr/zText"
                 android:textSize="13sp" />
         </LinearLayout>
 
@@ -279,7 +279,7 @@
                 android:layout_marginTop="6dp"
                 android:lineSpacingExtra="2dp"
                 android:text="选上面「QQ 机器人 · 私聊 / 群」之后，协议端可以直接装在这台手机上：\n① 手机装 Termux → ② 一条命令 → ③ 二维码登录 → ④ 回来点「检查本机」，地址自动填 127.0.0.1:3000。\n全程不出这台手机。"
-                android:textColor="@color/text_dim"
+                android:textColor="?attr/zTextDim"
                 android:textSize="11sp" />
 
             <TextView
@@ -292,7 +292,7 @@
                 android:lineSpacingExtra="3dp"
                 android:padding="10dp"
                 android:text="还没检查。点下面的按钮看看这台手机上有没有跑着 QQ 协议端。"
-                android:textColor="@color/text_dim"
+                android:textColor="?attr/zTextDim"
                 android:textSize="11sp" />
 
             <LinearLayout
@@ -312,7 +312,7 @@
                     android:text="检查本机"
                     android:textSize="12.5sp"
                     app:cornerRadius="12dp"
-                    app:strokeColor="@color/accent" />
+                    app:strokeColor="?attr/zAccent" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnNapcatGuide"
@@ -326,7 +326,7 @@
                     android:text="怎么安装"
                     android:textSize="12.5sp"
                     app:cornerRadius="12dp"
-                    app:strokeColor="@color/card_stroke" />
+                    app:strokeColor="?attr/zStroke" />
             </LinearLayout>
         </LinearLayout>
 
@@ -337,7 +337,7 @@
             android:layout_marginTop="16dp"
             android:text="保存并应用"
             android:textSize="15sp"
-            app:backgroundTint="@color/accent"
+            app:backgroundTint="?attr/zAccent"
             app:cornerRadius="14dp" />
 
         <TextView
@@ -345,7 +345,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:textColor="@color/text_dim"
+            android:textColor="?attr/zTextDim"
             android:textSize="11sp" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

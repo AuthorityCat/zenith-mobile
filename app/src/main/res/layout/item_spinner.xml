@@ -6,5 +6,5 @@
     android:gravity="center_vertical"
     android:maxLines="1"
     android:paddingVertical="10dp"
-    android:textColor="@color/text"
+    android:textColor="?attr/zText"
     android:textSize="14sp" />

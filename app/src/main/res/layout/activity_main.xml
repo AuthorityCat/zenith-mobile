@@ -4,7 +4,7 @@
     android:id="@+id/drawer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="?attr/zBg"
     android:fitsSystemWindows="false">
 
     <!-- 主内容：底层是氛围光，上层是一屏放完的页面 -->
@@ -64,7 +64,7 @@
                         android:layout_height="wrap_content"
                         android:letterSpacing="0.12"
                         android:text="ZENITH MOBILE"
-                        android:textColor="@color/text"
+                        android:textColor="?attr/zText"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -72,7 +72,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="MC 代理 · 手机上跑"
-                        android:textColor="@color/text_dim"
+                        android:textColor="?attr/zTextDim"
                         android:textSize="10sp" />
                 </LinearLayout>
 
@@ -84,7 +84,7 @@
                     android:paddingHorizontal="11dp"
                     android:paddingVertical="5dp"
                     android:text="未安装"
-                    android:textColor="@color/warn"
+                    android:textColor="?attr/zWarn"
                     android:textSize="11.5sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -117,7 +117,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="未连接"
-                        android:textColor="@color/text_dim"
+                        android:textColor="?attr/zTextDim"
                         android:textSize="11sp" />
                 </LinearLayout>
 
@@ -134,7 +134,7 @@
                         android:layout_width="40dp"
                         android:layout_height="wrap_content"
                         android:text="❤ 血量"
-                        android:textColor="@color/text_dim"
+                        android:textColor="?attr/zTextDim"
                         android:textSize="11sp" />
 
                     <ProgressBar
@@ -145,7 +145,7 @@
                         android:layout_weight="1"
                         android:max="20"
                         android:progress="20"
-                        android:progressTint="@color/err" />
+                        android:progressTint="?attr/zErr" />
 
                     <TextView
                         android:id="@+id/tvHealth"
@@ -154,7 +154,7 @@
                         android:fontFamily="monospace"
                         android:gravity="end"
                         android:text="-- / 20"
-                        android:textColor="@color/text"
+                        android:textColor="?attr/zText"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -171,7 +171,7 @@
                         android:layout_width="40dp"
                         android:layout_height="wrap_content"
                         android:text="🍗 饥饿"
-                        android:textColor="@color/text_dim"
+                        android:textColor="?attr/zTextDim"
                         android:textSize="11sp" />
 
                     <ProgressBar
@@ -182,7 +182,7 @@
                         android:layout_weight="1"
                         android:max="20"
                         android:progress="20"
-                        android:progressTint="@color/warn" />
+                        android:progressTint="?attr/zWarn" />
 
                     <TextView
                         android:id="@+id/tvFood"
@@ -191,7 +191,7 @@
                         android:fontFamily="monospace"
                         android:gravity="end"
                         android:text="-- / 20"
-                        android:textColor="@color/text"
+                        android:textColor="?attr/zText"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -214,7 +214,7 @@
                         android:fontFamily="monospace"
                         android:paddingVertical="2dp"
                         android:text="-- / -- / --"
-                        android:textColor="@color/accent"
+                        android:textColor="?attr/zAccent"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -225,7 +225,7 @@
                         android:fontFamily="monospace"
                         android:gravity="end"
                         android:text="Lv --"
-                        android:textColor="@color/text"
+                        android:textColor="?attr/zText"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -237,7 +237,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="启动代理并进服后，这里每秒刷新"
-                    android:textColor="@color/text_dim"
+                    android:textColor="?attr/zTextDim"
                     android:textSize="10sp" />
             </LinearLayout>
 
@@ -267,7 +267,7 @@
                         android:fontFamily="monospace"
                         android:maxLines="1"
                         android:text="localhost:25565"
-                        android:textColor="@color/accent"
+                        android:textColor="?attr/zAccent"
                         android:textIsSelectable="true"
                         android:textSize="18.5sp"
                         android:textStyle="bold" />
@@ -286,7 +286,7 @@
                         android:paddingHorizontal="9dp"
                         android:paddingVertical="8dp"
                         android:text="复制地址"
-                        android:textColor="@color/accent"
+                        android:textColor="?attr/zAccent"
                         android:textSize="11.5sp" />
                 </LinearLayout>
 
@@ -298,7 +298,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="电脑 / 平板连过来填这个："
-                    android:textColor="@color/text_dim"
+                    android:textColor="?attr/zTextDim"
                     android:textSize="10.5sp" />
 
                 <TextView
@@ -309,7 +309,7 @@
                     android:fontFamily="monospace"
                     android:maxLines="1"
                     android:text="正在检测…"
-                    android:textColor="@color/accent"
+                    android:textColor="?attr/zAccent"
                     android:textIsSelectable="true"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -324,7 +324,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text=" "
-                    android:textColor="@color/text_dim"
+                    android:textColor="?attr/zTextDim"
                     android:textSize="10sp" />
 
                 <TextView
@@ -335,7 +335,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="→ 2b2t.org:25565 · MC 1.21.4"
-                    android:textColor="@color/text_dim"
+                    android:textColor="?attr/zTextDim"
                     android:textSize="10.5sp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -345,7 +345,7 @@
                     android:layout_marginTop="8dp"
                     android:text="启动代理"
                     android:textSize="15sp"
-                    app:backgroundTint="@color/accent"
+                    app:backgroundTint="?attr/zAccent"
                     app:cornerRadius="12dp" />
 
                 <TextView
@@ -357,7 +357,7 @@
                     android:fontFamily="monospace"
                     android:maxLines="1"
                     android:text="内嵌 OpenJDK 25 · ARM64"
-                    android:textColor="@color/text_dim"
+                    android:textColor="?attr/zTextDim"
                     android:textSize="10sp" />
 
                 <ProgressBar
@@ -367,7 +367,7 @@
                     android:layout_height="5dp"
                     android:layout_marginTop="6dp"
                     android:max="100"
-                    android:progressTint="@color/accent"
+                    android:progressTint="?attr/zAccent"
                     android:visibility="gone" />
 
                 <com.google.android.material.button.MaterialButton
@@ -379,14 +379,14 @@
                     android:text="一键安装运行环境"
                     android:textSize="12sp"
                     app:cornerRadius="9dp"
-                    app:strokeColor="@color/card_stroke" />
+                    app:strokeColor="?attr/zStroke" />
 
                 <!-- 服务器队列：不启动游戏也能看 -->
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginTop="9dp"
-                    android:background="@color/card_stroke" />
+                    android:background="?attr/zStroke" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -401,7 +401,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="--"
-                        android:textColor="@color/accent"
+                        android:textColor="?attr/zAccent"
                         android:textSize="17sp"
                         android:textStyle="bold" />
 
@@ -414,7 +414,7 @@
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:text="正在查询…"
-                        android:textColor="@color/text_dim"
+                        android:textColor="?attr/zTextDim"
                         android:textSize="10.5sp" />
 
                     <TextView
@@ -429,7 +429,7 @@
                         android:paddingHorizontal="9dp"
                         android:paddingVertical="8dp"
                         android:text="刷新"
-                        android:textColor="@color/accent"
+                        android:textColor="?attr/zAccent"
                         android:textSize="11.5sp" />
                 </LinearLayout>
 
@@ -440,7 +440,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="不用启动游戏，直接问服务器现在排多少人"
-                    android:textColor="@color/text_dim"
+                    android:textColor="?attr/zTextDim"
                     android:textSize="10sp" />
 
                 <TextView
@@ -451,7 +451,7 @@
                     android:ellipsize="end"
                     android:fontFamily="monospace"
                     android:maxLines="1"
-                    android:textColor="@color/text"
+                    android:textColor="?attr/zText"
                     android:textSize="10.5sp" />
 
                 <TextView
@@ -460,7 +460,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:textColor="@color/text_dim"
+                    android:textColor="?attr/zTextDim"
                     android:textSize="10sp" />
 
                 <TextView
@@ -471,7 +471,7 @@
                     android:ellipsize="end"
                     android:maxLines="2"
                     android:text="USB 连着电脑就填「USB 共享」那一行；同一个 WiFi 填「WiFi」那一行。"
-                    android:textColor="@color/text_dim"
+                    android:textColor="?attr/zTextDim"
                     android:textSize="9.5sp" />
             </LinearLayout>
 
@@ -504,7 +504,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
                         android:text="-- 线程"
-                        android:textColor="@color/text_dim"
+                        android:textColor="?attr/zTextDim"
                         android:textSize="10.5sp" />
 
                     <TextView
@@ -513,7 +513,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="monospace"
                         android:text="--"
-                        android:textColor="@color/text_dim"
+                        android:textColor="?attr/zTextDim"
                         android:textSize="10.5sp" />
                 </LinearLayout>
 
@@ -529,7 +529,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:textColor="@color/warn"
+                    android:textColor="?attr/zWarn"
                     android:textSize="10sp"
                     android:visibility="gone" />
 
@@ -622,6 +622,131 @@
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+    <!-- ==================== 卡片皮肤底部导航（原版深色下隐藏，用抽屉代替） ==================== -->
+    <LinearLayout
+        android:id="@+id/navBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="?attr/zNavBg"
+        android:orientation="horizontal"
+        android:paddingVertical="6dp"
+        android:elevation="12dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/navStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="4dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_status"
+                app:tint="?attr/zAccent" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="状态"
+                android:textColor="?attr/zAccent"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navLog"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="4dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_log"
+                app:tint="?attr/zTextDim" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="日志"
+                android:textColor="?attr/zTextDim"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navPlugins"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="4dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_plugins"
+                app:tint="?attr/zTextDim" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="插件"
+                android:textColor="?attr/zTextDim"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navSettings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="4dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_settings"
+                app:tint="?attr/zTextDim" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="设置"
+                android:textColor="?attr/zTextDim"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+
     </FrameLayout>
 
     <!-- ==================== 抽屉 ==================== -->
@@ -630,7 +755,7 @@
         android:layout_width="284dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:background="#101820"
+        android:background="?attr/zInput"
         android:orientation="vertical"
         android:paddingHorizontal="16dp"
         android:paddingTop="28dp"
@@ -641,7 +766,7 @@
             android:layout_height="wrap_content"
             android:letterSpacing="0.12"
             android:text="ZENITH MOBILE"
-            android:textColor="@color/text"
+            android:textColor="?attr/zText"
             android:textSize="17sp"
             android:textStyle="bold" />
 
@@ -651,7 +776,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="3.8.2 · 1.21.4"
-            android:textColor="@color/text_dim"
+            android:textColor="?attr/zTextDim"
             android:textSize="11sp" />
 
         <View
@@ -659,7 +784,7 @@
             android:layout_height="1dp"
             android:layout_marginTop="14dp"
             android:layout_marginBottom="8dp"
-            android:background="@color/card_stroke" />
+            android:background="?attr/zStroke" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSettings"
@@ -715,7 +840,7 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginVertical="8dp"
-            android:background="@color/card_stroke" />
+            android:background="?attr/zStroke" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAbout"
@@ -736,7 +861,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="ZenithProxy 3.8.2\n内嵌 OpenJDK 25 arm64"
-            android:textColor="@color/text_dim"
+            android:textColor="?attr/zTextDim"
             android:textSize="10.5sp" />
     </LinearLayout>
 </androidx.drawerlayout.widget.DrawerLayout>

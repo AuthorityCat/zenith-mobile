@@ -4,11 +4,10 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.chip.Chip
 import com.zenithmobile.app.databinding.ActivityConsoleBinding
 
-class ConsoleActivity : AppCompatActivity() {
+class ConsoleActivity : BaseActivity() {
 
     private lateinit var b: ActivityConsoleBinding
     private val ui = Handler(Looper.getMainLooper())

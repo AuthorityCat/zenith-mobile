@@ -13,7 +13,6 @@ import android.os.PowerManager
 import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import androidx.core.view.updatePadding
@@ -22,7 +21,7 @@ import com.zenithmobile.app.databinding.ActivityMainBinding
 import java.util.concurrent.Executors
 import kotlin.math.abs
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
 
     private lateinit var b: ActivityMainBinding
     private val ui = Handler(Looper.getMainLooper())
@@ -45,6 +44,8 @@ class MainActivity : AppCompatActivity() {
     private var prevFood = -1
     private var prevCoords = ""
     private var prevQueue = ""
+    /** 卡片皮肤底部导航高度，用于给滚动内容让位 */
+    private var navHeight = 0
 
     private val deviceListener: (Alerts.DeviceCode) -> Unit = { dc ->
         ui.post { promptDeviceCode(dc) }
@@ -66,6 +67,7 @@ class MainActivity : AppCompatActivity() {
         SystemBars.applyFused(this)
         setupInsets()
         setupDrawer()
+        applySkin()
 
         b.btnInstall.setOnClickListener { confirmInstall() }
         b.btnRun.setOnClickListener { toggleRun() }
@@ -566,7 +568,7 @@ class MainActivity : AppCompatActivity() {
      */
     private fun setupInsets() {
         SystemBars.padForBars(b.drawer) { top, bottom ->
-            b.scrollMain.updatePadding(top = top, bottom = bottom)
+            b.scrollMain.updatePadding(top = top, bottom = bottom + navHeight)
             b.drawerPanel.updatePadding(
                 left = dp(16),
                 right = dp(16),
@@ -606,6 +608,27 @@ class MainActivity : AppCompatActivity() {
                 b.btnMenu.animateTo(false)
             }
         })
+    }
+
+    /** 皮肤相关：卡片皮肤显示底部导航、藏掉 Aurora；原版深色走抽屉。 */
+    private fun applySkin() {
+        val card = UiStyle.isCard(this)
+        b.aurora.visibility = if (card) View.GONE else View.VISIBLE
+        b.navBottom.visibility = if (card) View.VISIBLE else View.GONE
+        b.navStatus.setOnClickListener { refresh() }
+        b.navLog.setOnClickListener { openDrawerTo(ConsoleActivity::class.java) }
+        b.navPlugins.setOnClickListener { openDrawerTo(PluginsActivity::class.java) }
+        b.navSettings.setOnClickListener { openDrawerTo(SettingsActivity::class.java) }
+        // 量出导航高度后重算内容底部 padding，避免卡片皮肤里最后一张卡被导航盖住
+        if (card) {
+            b.navBottom.post {
+                navHeight = b.navBottom.height
+                b.scrollMain.requestApplyInsets()
+            }
+        } else {
+            navHeight = 0
+            b.scrollMain.requestApplyInsets()
+        }
     }
 
     private fun openDrawerTo(cls: Class<*>) {

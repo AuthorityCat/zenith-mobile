@@ -11,7 +11,6 @@ import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.zenithmobile.app.databinding.ActivityEventsBinding
 
@@ -21,7 +20,7 @@ import com.zenithmobile.app.databinding.ActivityEventsBinding
  * 只展示，不做编辑 —— 数据是代理跑着的时候自动记下来的，
  * 用户想看的是"刚才那一下是谁打的、掉了多少"。
  */
-class EventsActivity : AppCompatActivity() {
+class EventsActivity : BaseActivity() {
 
     private lateinit var b: ActivityEventsBinding
 

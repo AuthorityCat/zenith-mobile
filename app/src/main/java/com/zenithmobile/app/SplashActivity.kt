@@ -5,7 +5,6 @@ import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import androidx.appcompat.app.AppCompatActivity
 
 /**
  * 启动页。
@@ -16,7 +15,11 @@ import androidx.appcompat.app.AppCompatActivity
  * 注意：桌面图标的 LAUNCHER 挪到了这里，MainActivity 改成非 exported，
  * 这样从桌面进来一定先过这段动画；从通知点进来则直接进主页（更快，也符合预期）。
  */
-class SplashActivity : AppCompatActivity() {
+class SplashActivity : BaseActivity() {
+
+    override fun themeResForSkin() =
+        if (UiStyle.isCard(this)) R.style.Theme_Zenith_Splash_Card else R.style.Theme_Zenith_Splash
+
 
     private var jumped = false
 
@@ -24,7 +27,7 @@ class SplashActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         val logo = SplashLogoView(this).apply {
-            setBackgroundColor(Color.rgb(11, 15, 20))
+            setBackgroundColor(if (UiStyle.isCard(this)) Color.rgb(244, 245, 247) else Color.rgb(11, 15, 20))
             onLaunch = { go() }
         }
         setContentView(logo)

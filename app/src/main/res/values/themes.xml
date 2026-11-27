@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- 原版深色主题（默认皮肤之一） -->
     <style name="Theme.Zenith" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/accent</item>
         <item name="colorOnPrimary">#04120F</item>
@@ -11,10 +12,71 @@
         <item name="colorSurfaceVariant">@color/card_stroke</item>
         <item name="colorOnSurface">@color/text</item>
         <item name="colorOnSurfaceVariant">@color/text_dim</item>
-        <item name="android:statusBarColor">@color/bg</item>
-        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
         <item name="android:windowBackground">@color/bg</item>
+        <!-- 黑边修复：允许内容画进挖孔 / 刘海区，并关掉系统的对比度遮罩 -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+
+        <item name="zBg">@color/bg</item>
+        <item name="zCard">@color/card</item>
+        <item name="zRow">@color/card</item>
+        <item name="zStroke">@color/card_stroke</item>
+        <item name="zText">@color/text</item>
+        <item name="zTextDim">@color/text_dim</item>
+        <item name="zAccent">@color/accent</item>
+        <item name="zAccentDim">@color/accent_dim</item>
+        <item name="zInput">#0F151C</item>
+        <item name="zOk">@color/ok</item>
+        <item name="zWarn">@color/warn</item>
+        <item name="zErr">@color/err</item>
+        <item name="zTrack">@color/track</item>
+        <item name="zNavBg">@color/bg</item>
+        <item name="zNavActive">@color/nav_active_dark</item>
+    </style>
+
+    <!-- 卡片皮肤：浅色、大标题、分组卡片、底部导航（截图风格） -->
+    <style name="Theme.Zenith.Card" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/ui_accent</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">@color/ui_nav_active</item>
+        <item name="colorOnPrimaryContainer">@color/ui_text</item>
+        <item name="colorSecondary">@color/ui_accent</item>
+        <item name="android:colorBackground">@color/ui_bg</item>
+        <item name="colorSurface">@color/ui_card</item>
+        <item name="colorSurfaceVariant">@color/ui_input</item>
+        <item name="colorOnSurface">@color/ui_text</item>
+        <item name="colorOnSurfaceVariant">@color/ui_text_dim</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@color/ui_bg</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+
+        <item name="zBg">@color/ui_bg</item>
+        <item name="zCard">@color/ui_card</item>
+        <item name="zRow">@color/ui_row</item>
+        <item name="zStroke">@color/ui_stroke</item>
+        <item name="zText">@color/ui_text</item>
+        <item name="zTextDim">@color/ui_text_dim</item>
+        <item name="zAccent">@color/ui_accent</item>
+        <item name="zAccentDim">@color/ui_accent_dim</item>
+        <item name="zInput">@color/ui_input</item>
+        <item name="zOk">@color/ui_ok</item>
+        <item name="zWarn">@color/ui_warn</item>
+        <item name="zErr">@color/ui_err</item>
+        <item name="zTrack">@color/ui_track</item>
+        <item name="zNavBg">@color/ui_nav</item>
+        <item name="zNavActive">@color/ui_nav_active</item>
     </style>
 
     <!-- 启动页专用：窗口底色和动画背景一致，冷启动那一帧不会白闪 -->
@@ -22,31 +84,69 @@
         <item name="android:windowBackground">@color/bg</item>
     </style>
 
+    <style name="Theme.Zenith.Splash.Card" parent="Theme.Zenith.Card">
+        <item name="android:windowBackground">@color/ui_bg</item>
+    </style>
+
     <style name="CardTitle">
         <item name="android:textSize">13sp</item>
-        <item name="android:textColor">@color/text_dim</item>
+        <item name="android:textColor">?attr/zTextDim</item>
         <item name="android:letterSpacing">0.08</item>
         <item name="android:textAllCaps">true</item>
     </style>
 
     <style name="StatLabel">
         <item name="android:textSize">11sp</item>
-        <item name="android:textColor">@color/text_dim</item>
+        <item name="android:textColor">?attr/zTextDim</item>
     </style>
 
     <style name="StatValue">
         <item name="android:textSize">17sp</item>
-        <item name="android:textColor">@color/text</item>
+        <item name="android:textColor">?attr/zText</item>
         <item name="android:fontFamily">monospace</item>
     </style>
 
     <!-- 一行四列时用的小字号，避免数字换行把卡片撑高 -->
     <style name="StatValueCompact">
         <item name="android:textSize">13.5sp</item>
-        <item name="android:textColor">@color/text</item>
+        <item name="android:textColor">?attr/zText</item>
         <item name="android:fontFamily">monospace</item>
         <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- 卡片皮肤的行式条目 -->
+    <style name="UiRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+
+    <style name="UiRowTitle">
+        <item name="android:textSize">16.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/zText</item>
+    </style>
+
+    <style name="UiRowSubtitle">
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">?attr/zTextDim</item>
+        <item name="android:layout_marginTop">3dp</item>
+    </style>
+
+    <style name="UiSectionLabel">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/zTextDim</item>
+        <item name="android:layout_marginTop">22dp</item>
+        <item name="android:layout_marginStart">6dp</item>
+        <item name="android:layout_marginBottom">2dp</item>
     </style>
 
 </resources>

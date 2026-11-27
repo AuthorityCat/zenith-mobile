@@ -3,7 +3,6 @@ package com.zenithmobile.app
 import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.zenithmobile.app.databinding.ActivityAboutBinding
 
@@ -13,7 +12,7 @@ import com.zenithmobile.app.databinding.ActivityAboutBinding
  * 以前是一个 AlertDialog，文字多了很难读、还只能点「知道了」关掉；
  * 现在是一整页，能滚动、能选中文字、左上角有返回。
  */
-class AboutActivity : AppCompatActivity() {
+class AboutActivity : BaseActivity() {
 
     private lateinit var b: ActivityAboutBinding
 

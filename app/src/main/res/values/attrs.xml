@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 皮肤属性：同一份布局在「原版深色」和「卡片浅色」两套主题下取不同值 -->
+    <attr name="zBg" format="color" />
+    <attr name="zCard" format="color" />
+    <attr name="zRow" format="color" />
+    <attr name="zStroke" format="color" />
+    <attr name="zText" format="color" />
+    <attr name="zTextDim" format="color" />
+    <attr name="zAccent" format="color" />
+    <attr name="zAccentDim" format="color" />
+    <attr name="zInput" format="color" />
+    <attr name="zOk" format="color" />
+    <attr name="zWarn" format="color" />
+    <attr name="zErr" format="color" />
+    <attr name="zTrack" format="color" />
+    <attr name="zNavBg" format="color" />
+    <attr name="zNavActive" format="color" />
+</resources>

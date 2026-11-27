@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import com.zenithmobile.app.databinding.ActivityPluginsBinding
 import com.zenithmobile.app.databinding.ItemPluginBinding
 import java.util.concurrent.Executors
@@ -18,7 +17,7 @@ import java.util.concurrent.Executors
  * 用户根本分不清自己点的是哪一步。现在每个插件就是一张卡：
  * 开关直接摆在右上角，详情和删除是两个明确的按钮，不用再猜。
  */
-class PluginsActivity : AppCompatActivity() {
+class PluginsActivity : BaseActivity() {
 
     private lateinit var b: ActivityPluginsBinding
     private val io = Executors.newSingleThreadExecutor()

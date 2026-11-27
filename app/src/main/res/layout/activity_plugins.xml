@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="?attr/zBg"
     android:fillViewport="true">
 
     <LinearLayout
@@ -27,7 +27,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:gravity="center"
                 android:text="←"
-                android:textColor="@color/text"
+                android:textColor="?attr/zText"
                 android:textSize="22sp" />
 
             <TextView
@@ -36,7 +36,7 @@
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
                 android:text="插件"
-                android:textColor="@color/text"
+                android:textColor="?attr/zText"
                 android:textSize="19sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -46,7 +46,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="给代理加功能的 jar。开关是临时停用，文件还留着。"
-            android:textColor="@color/text_dim"
+            android:textColor="?attr/zTextDim"
             android:textSize="12sp" />
 
         <LinearLayout
@@ -62,7 +62,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="启用插件系统"
-                android:textColor="@color/text"
+                android:textColor="?attr/zText"
                 android:textSize="14sp" />
 
             <TextView
@@ -73,7 +73,7 @@
                 android:ellipsize="middle"
                 android:fontFamily="monospace"
                 android:maxLines="1"
-                android:textColor="@color/text_dim"
+                android:textColor="?attr/zTextDim"
                 android:textSize="10sp"
                 android:textIsSelectable="true" />
         </LinearLayout>
@@ -98,7 +98,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0 个"
-                android:textColor="@color/text_dim"
+                android:textColor="?attr/zTextDim"
                 android:textSize="11sp" />
         </LinearLayout>
 
@@ -117,7 +117,7 @@
             android:lineSpacingExtra="2dp"
             android:padding="14dp"
             android:text="还没装任何插件。\n\n点下面的「装插件」，填 jar 的下载地址，或者 GitHub 仓库名（例如 owner/repo），会自动取最新 release 里的 jar。"
-            android:textColor="@color/text_dim"
+            android:textColor="?attr/zTextDim"
             android:textSize="11.5sp"
             android:visibility="gone" />
 
@@ -135,7 +135,7 @@
                 android:maxLines="1"
                 android:text="装插件"
                 android:textSize="13sp"
-                app:backgroundTint="@color/accent"
+                app:backgroundTint="?attr/zAccent"
                 app:cornerRadius="12dp" />
 
             <com.google.android.material.button.MaterialButton
@@ -149,7 +149,7 @@
                 android:text="刷新列表"
                 android:textSize="13sp"
                 app:cornerRadius="12dp"
-                app:strokeColor="@color/card_stroke" />
+                app:strokeColor="?attr/zStroke" />
         </LinearLayout>
 
         <LinearLayout
@@ -172,21 +172,21 @@
                 android:layout_marginTop="7dp"
                 android:lineSpacingExtra="3dp"
                 android:text="· 开关打开 = 插件生效；关掉 = 停用但文件保留，随时能开回来。\n· 删除是彻底删掉，要恢复得重新下载。\n· 装完或改过开关，都要重启代理才生效。\n· 只有 java 通道的插件能用（本应用默认就是）。"
-                android:textColor="@color/text_dim"
+                android:textColor="?attr/zTextDim"
                 android:textSize="11.5sp" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginVertical="10dp"
-                android:background="@color/card_stroke" />
+                android:background="?attr/zStroke" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:lineSpacingExtra="2dp"
                 android:text="zenithmobile-state 是随应用一起装好的内置插件：它跑在代理进程里，每秒把血量、饱食度、坐标、附近玩家写进状态文件，主页的角色状态、角色日记、本地提醒都靠它。建议一直开着。"
-                android:textColor="@color/text_dim"
+                android:textColor="?attr/zTextDim"
                 android:textSize="11sp" />
         </LinearLayout>
     </LinearLayout>

@@ -173,6 +173,12 @@ object Prefs {
         get() = sp.getString("near_whitelist", "") ?: ""
         set(v) = sp.edit().putString("near_whitelist", v).apply()
 
+    // ---- 外观皮肤 ----
+    /** card = 卡片式（浅色、大标题、分组卡片、底部导航）；classic = 原版深色 */
+    var uiStyle: String
+        get() = sp.getString("ui_style", UiStyle.CARD) ?: UiStyle.CARD
+        set(v) = sp.edit().putString("ui_style", v).apply()
+
     // ---- 内置插件版本（决定要不要覆盖旧插件）----
     var bundledPluginRev: Int
         get() = sp.getInt("bundled_plugin_rev", 0)

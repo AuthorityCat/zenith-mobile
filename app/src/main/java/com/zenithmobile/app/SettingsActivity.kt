@@ -6,12 +6,11 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Spinner
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.chip.Chip
 import com.zenithmobile.app.databinding.ActivitySettingsBinding
 import java.util.concurrent.Executors
 
-class SettingsActivity : AppCompatActivity() {
+class SettingsActivity : BaseActivity() {
 
     private lateinit var b: ActivitySettingsBinding
     private val io = Executors.newSingleThreadExecutor()
@@ -31,6 +30,7 @@ class SettingsActivity : AppCompatActivity() {
         setupPresets()
         bindListeners()
         renderPreview()
+        setupUiStyle()
         loading = false
     }
 
@@ -206,6 +206,29 @@ class SettingsActivity : AppCompatActivity() {
                     toast("下载失败：${r.exceptionOrNull()?.message}")
                 }
             }
+        }
+    }
+
+    private val uiStyles = listOf(
+        UiStyle.CARD to "卡片式（浅色）",
+        UiStyle.CLASSIC to "原版深色",
+        UiStyle.SYSTEM to "跟随系统"
+    )
+
+    /** UI 皮肤选择：写偏好后立刻重建本页应用新主题。 */
+    private fun setupUiStyle() {
+        b.spUiStyle.adapter = spinnerAdapter(uiStyles.map { it.second })
+        b.spUiStyle.setSelection(
+            uiStyles.indexOfFirst { it.first == Prefs.uiStyle }.coerceAtLeast(0)
+        )
+        b.spUiStyle.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(p: AdapterView<*>?, v: android.view.View?, pos: Int, id: Long) {
+                val style = uiStyles[pos].first
+                if (loading || style == Prefs.uiStyle) return
+                Prefs.uiStyle = style
+                recreate()
+            }
+            override fun onNothingSelected(p: AdapterView<*>?) {}
         }
     }
 

@@ -9,7 +9,6 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import com.zenithmobile.app.databinding.ActivityNotifyBinding
 import java.util.concurrent.Executors
 
@@ -19,7 +18,7 @@ import java.util.concurrent.Executors
  * 这里原来和「插件」挤在同一页，还挂着 Discord 的独立卡片，一页三件事很难找东西。
  * 现在只管"消息往哪发"。
  */
-class NotifyActivity : AppCompatActivity() {
+class NotifyActivity : BaseActivity() {
 
     private lateinit var b: ActivityNotifyBinding
     private val io = Executors.newSingleThreadExecutor()

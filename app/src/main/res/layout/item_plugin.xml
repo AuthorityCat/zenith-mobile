@@ -24,7 +24,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="插件名"
-            android:textColor="@color/text"
+            android:textColor="?attr/zText"
             android:textSize="14.5sp"
             android:textStyle="bold" />
 
@@ -43,7 +43,7 @@
         android:fontFamily="monospace"
         android:maxLines="1"
         android:text="v1.0 · 32 KB"
-        android:textColor="@color/text_dim"
+        android:textColor="?attr/zTextDim"
         android:textSize="10.5sp" />
 
     <LinearLayout
@@ -61,7 +61,7 @@
             android:paddingHorizontal="8dp"
             android:paddingVertical="2dp"
             android:text="内置"
-            android:textColor="@color/accent"
+            android:textColor="?attr/zAccent"
             android:textSize="9.5sp"
             android:visibility="gone" />
 
@@ -80,7 +80,7 @@
             android:paddingHorizontal="10dp"
             android:paddingVertical="5dp"
             android:text="详情"
-            android:textColor="@color/text_dim"
+            android:textColor="?attr/zTextDim"
             android:textSize="11.5sp" />
 
         <TextView
@@ -93,7 +93,7 @@
             android:paddingHorizontal="10dp"
             android:paddingVertical="5dp"
             android:text="删除"
-            android:textColor="@color/err"
+            android:textColor="?attr/zErr"
             android:textSize="11.5sp" />
     </LinearLayout>
 </LinearLayout>

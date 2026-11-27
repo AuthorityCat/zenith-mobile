@@ -24,6 +24,33 @@ object PlayerState {
         val coords: String get() = "${x.toInt()} / ${y.toInt()} / ${z.toInt()}"
     }
 
+    /**
+     * 队列状态（来自插件 1.3.0 的 q 段）。
+     *
+     * 之前是从代理日志里正则抓 "Position in queue: N"，两个问题：
+     * 代理不是每刷新一次位置就打一行日志，抓到的值经常是几秒前的；
+     * 而且分不清"在排队"和"已经进去了"。现在直接读 Proxy 的内存字段。
+     */
+    data class Queue(
+        /** 正在排队 */
+        val inQueue: Boolean,
+        /** 队列位置，刚进队列时为 0 */
+        val pos: Int,
+        /** 优先队列（2b2t 付费队列） */
+        val prio: Boolean,
+        /** 全服排队人数，-1 未知 */
+        val total: Int,
+        /** 估算等待秒数，-1 未知 */
+        val waitSec: Long,
+        /** 累计在线秒数，-1 未知 */
+        val onlineSec: Long,
+        /** 客户端会话已连上目标服务器 */
+        val connected: Boolean
+    ) {
+        /** 已经进服：不在队列里，但连接是通的 */
+        val entered: Boolean get() = !inQueue && connected
+    }
+
     data class State(
         val online: Boolean,
         val x: Double,
@@ -43,7 +70,9 @@ object PlayerState {
         /** 插件自报的进程常驻内存 MB */
         val rss: Double = 0.0,
         /** 插件自报的线程数 */
-        val threads: Int = 0
+        val threads: Int = 0,
+        /** 队列状态；插件是 1.2.0 及更早版本时为 null */
+        val queue: Queue? = null
     ) {
         val ageMs: Long get() = System.currentTimeMillis() - ts
         val coords: String
@@ -70,6 +99,18 @@ object PlayerState {
             }
         }.orEmpty()
 
+        val queue = j.optJSONObject("q")?.let { q ->
+            Queue(
+                inQueue = q.optBoolean("in", false),
+                pos = q.optInt("pos", 0),
+                prio = q.optBoolean("prio", false),
+                total = q.optInt("total", -1),
+                waitSec = q.optLong("wait", -1L),
+                onlineSec = q.optLong("online", -1L),
+                connected = q.optBoolean("conn", false)
+            )
+        }
+
         State(
             online = j.optBoolean("online", false),
             x = j.optDouble("x", 0.0),
@@ -86,7 +127,8 @@ object PlayerState {
             near = near,
             cpu = if (j.has("cpu")) j.optDouble("cpu", -1.0) else -1.0,
             rss = j.optDouble("rss", 0.0),
-            threads = j.optInt("threads", 0)
+            threads = j.optInt("threads", 0),
+            queue = queue
         )
     }.getOrNull()
 

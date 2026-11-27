@@ -33,6 +33,8 @@ class MainActivity : AppCompatActivity() {
     private var queryingStatus = false
     private var lastStatusAt = 0L
     private var statusBound = false
+    /** 最近一次外部查询的结果，队列卡片用它补充"全服多少人" */
+    private var lastStatus: ServerQuery.Status? = null
 
     /** 界面上正在展示的可用地址，复制时用 */
     private var lastAddresses: List<NetInfo.Iface> = emptyList()
@@ -434,6 +436,8 @@ class MainActivity : AppCompatActivity() {
 
         maybeQueryStatus()
         renderPlayerState(pst)
+        // 队列每秒跟着插件刷新，不用等 30 秒的外部查询
+        renderQueue(pst, lastStatus)
     }
 
     // ---------------- 角色状态 ----------------
@@ -683,21 +687,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun bindStatus(st: ServerQuery.Status) {
         statusBound = true
+        lastStatus = st
 
-        // 代理已经在排队的话，"我排第几"比"全服排多长"更有用
-        val mine = myQueuePosition()
-        if (mine != null) {
-            b.tvQueueBig.text = mine.toString()
-            b.tvQueueSub.text = "你正在队列里 · 全服排队 ${st.queueText} 人"
-        } else {
-            b.tvQueueBig.text = st.queueText
-            b.tvQueueSub.text = st.queueSub
-        }
+        // 这一行现在只负责"全服有多少人"这类外部信息；
+        // "我排第几 / 进去了没有"由 renderQueue 用插件数据画，两边不抢同一个 TextView。
+        renderQueue(PlayerState.read(this), st)
 
-        // 排到新位置时数字跳一下，刷没刷新一眼能看出来
-        val q = b.tvQueueBig.text.toString()
-        if (prevQueue.isNotEmpty() && prevQueue != q) b.tvQueueBig.pulse(1.10f, 300)
-        prevQueue = q
         b.btnRefreshStatus.animate().alpha(1f).setDuration(200).start()
 
         val p = st.ping
@@ -723,8 +718,114 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * 代理自己排队时，服务器会把位置打进日志（Position in queue: N）。
-     * 只要代理在跑，就能拿到"我排第几" —— 这不需要开游戏客户端，代理自己就在队列里。
+     * 队列卡片只有四种状态，用一句话说清"我现在到哪了"：
+     *
+     *   未启动  → 代理没跑，只能看全服队伍多长
+     *   连接中  → 代理在跑，但还没排上（刚启动 / 断线重连）
+     *   第 N 位 → 正在队列里，显示自己的位置，不是全服人数
+     *   已进入  → 进了服务器，显示已在线多久
+     *
+     * 数据来自插件 1.3.0 的 q 段（Proxy#isInQueue / getQueuePosition），
+     * 插件缺失时退回日志里的 "Position in queue"，再不行就用外部查询的数字。
+     */
+    private fun renderQueue(st: PlayerState.State?, ext: ServerQuery.Status? = lastStatus) {
+        val q = st?.queue?.takeIf { PlayerState.fresh(st) }
+        val alive = ProxyRunner.isAlive
+
+        val big: String
+        val sub: String
+        val color: Int
+
+        when {
+            q != null && q.inQueue -> {
+                big = if (q.pos > 0) "第 ${q.pos} 位" else "排队中"
+                sub = buildString {
+                    // 单行省略会从后面切，所以把最该看的（还要等多久）放最前。
+                    // 这段要和"刷新"挤在同一行，字数得克制：中文超过 18 字就会被切。
+                    val eta = fmtDuration(q.waitSec)
+                    if (eta.isNotEmpty()) {
+                        append("预计 ").append(eta)
+                        if (q.total > 0) append(" · 全服 ").append(q.total).append(" 人")
+                    } else {
+                        append(if (q.prio) "优先队列" else "普通队列")
+                        if (q.total > 0) append(" · 全服 ").append(q.total).append(" 人")
+                    }
+                }
+                color = R.color.accent
+            }
+
+            q != null && q.entered -> {
+                big = "已进入"
+                sub = buildString {
+                    fmtDuration(q.onlineSec).takeIf { it.isNotEmpty() }?.let {
+                        append("在线 ").append(it)
+                    }
+                    val online = ext?.ping?.online ?: -1
+                    if (online >= 0) {
+                        if (isNotEmpty()) append(" · ")
+                        append("全服 ").append(online)
+                    }
+                    if (isEmpty()) append("已经在服务器里了")
+                }
+                color = R.color.ok
+            }
+
+            alive -> {
+                // 代理在跑但还没排上：刚启动、正在登录、或者刚被踢下来重连
+                val logged = myQueuePosition()
+                if (logged != null && logged > 0) {
+                    big = "第 $logged 位"
+                    sub = buildString {
+                        append("普通队列")
+                        ext?.queueText?.let { if (it.isNotEmpty()) append(" · 全服 $it 人") }
+                    }
+                    color = R.color.accent
+                } else {
+                    big = "连接中"
+                    sub = "正在连服务器，排队后显示位置"
+                    color = R.color.warn
+                }
+            }
+
+            else -> {
+                big = "未启动"
+                sub = buildString {
+                    val t = ext?.queueText.orEmpty()
+                    val online = ext?.ping?.online ?: -1
+                    if (t.isNotEmpty()) append("全服排队 ").append(t).append(" 人")
+                    if (online >= 0) {
+                        if (isNotEmpty()) append(" · ")
+                        append("在线 ").append(online)
+                    }
+                    if (isEmpty()) append("启动代理后这里显示你排第几")
+                }
+                color = R.color.text_dim
+            }
+        }
+
+        b.tvQueueBig.text = big
+        b.tvQueueBig.setTextColor(ContextCompat.getColor(this, color))
+        b.tvQueueSub.text = sub
+
+        // 位置变了就跳一下，"第 123 位 → 第 122 位"这种推进肉眼能看见
+        if (prevQueue.isNotEmpty() && prevQueue != big) b.tvQueueBig.pulse(1.10f, 300)
+        prevQueue = big
+    }
+
+    /** 秒 → "2 小时 10 分" / "8 分钟" / "不到 1 分钟"；不知道就返回空串 */
+    private fun fmtDuration(sec: Long): String {
+        if (sec < 0) return ""
+        if (sec < 60) return "不到 1 分钟"
+        val m = sec / 60
+        if (m < 60) return "$m 分钟"
+        val h = m / 60
+        val mm = m % 60
+        return if (mm > 0) "$h 小时 $mm 分" else "$h 小时"
+    }
+
+    /**
+     * 兜底：老插件（1.2.0 及更早）不写 q 段时，从日志里抓 "Position in queue: N"。
+     * 1.3.0 起正常不会走到这里，留着是为了插件没被加载时不至于完全没数。
      */
     private fun myQueuePosition(): Int? {
         if (!ProxyRunner.isAlive) return null

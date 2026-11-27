@@ -400,10 +400,9 @@
                         android:id="@+id/tvQueueBig"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="monospace"
                         android:text="--"
                         android:textColor="@color/accent"
-                        android:textSize="18sp"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
 
                     <TextView

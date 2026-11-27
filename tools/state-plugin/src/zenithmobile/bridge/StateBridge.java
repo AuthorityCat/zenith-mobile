@@ -1,6 +1,7 @@
 package zenithmobile.bridge;
 
 import com.zenith.Globals;
+import com.zenith.Proxy;
 import com.zenith.cache.data.PlayerCache;
 import com.zenith.cache.data.entity.EntityCache;
 import com.zenith.cache.data.entity.EntityPlayer;
@@ -32,6 +33,10 @@ import java.util.Optional;
  *  - cpu / rss / threads：进程自己的 CPU 占用、常驻内存、线程数。
  *    在 JVM 内部读自身 CPU 时间（clock_gettime），不经过 /proc/&lt;pid&gt;，
  *    所以 Android 10+ 卡跨进程 /proc 也照样能读到 —— App 从外面读会一直是"受限"。
+ * 1.3.0 新增：
+ *  - q：队列状态。以前 App 只能从日志里正则抓 "Position in queue"，既慢又不全；
+ *    代理自己就在队列里，Proxy#getQueuePosition / isInQueue 才是准确来源。
+ *    q.inQueue 为 false 且 q.connected 为 true，就是已经进服了。
  */
 public final class StateBridge implements ZenithProxyPlugin {
 
@@ -75,6 +80,7 @@ public final class StateBridge implements ZenithProxyPlugin {
         StringBuilder sb = new StringBuilder(896);
         sb.append("{\"ts\":").append(System.currentTimeMillis());
         appendProcStats(sb);
+        appendQueue(sb);
 
         if (p == null) {
             sb.append(",\"online\":false,\"near\":[]}");
@@ -152,6 +158,69 @@ public final class StateBridge implements ZenithProxyPlugin {
 
         sb.append(",\"rss\":").append(num(rss));
         sb.append(",\"threads\":").append(threads);
+    }
+
+    /**
+     * 队列状态，全部取代理自己的内存字段，不做任何网络请求。
+     *
+     * 排队时 thePlayer 还是 null（还没 login 完成），所以这段必须写在 player 判断之外，
+     * 否则"排队中"反而拿不到位置。
+     *
+     * inQueue    正在排队（Proxy 收到 QueueStartEvent 后置 true，QueueCompleteEvent 后置 false）
+     * position   队列位置；刚进队列的瞬间是 0，等服务器第一次播报才有值
+     * prio       是否优先队列（2b2t 的 paid queue）
+     * total      全服排队人数；Queue.getQueueStatus() 未初始化时给 -1
+     * waitSec    按 2b2t.vc 的 ETA 公式估算的等待秒数；公式没准备好时给 -1（会 NPE，必须兜住）
+     * onlineSec  累计在线秒数，进服之后用来显示"已进入 · 在线多久"
+     * connected  客户端会话是否已连上目标服务器
+     */
+    private static void appendQueue(StringBuilder sb) {
+        try {
+            Proxy px = Proxy.getInstance();
+            if (px == null) {
+                sb.append(",\"q\":null");
+                return;
+            }
+            boolean inQueue = px.isInQueue();
+            int pos = px.getQueuePosition();
+            boolean prio = px.isPrio();
+
+            int total = -1;
+            try {
+                com.zenith.feature.queue.QueueStatus qs =
+                    com.zenith.feature.queue.Queue.getQueueStatus();
+                if (qs != null) total = prio ? qs.prio() : qs.regular();
+            } catch (Throwable ignored) {
+                // 队列状态还没拉过一次
+            }
+
+            long wait = -1L;
+            if (inQueue && pos > 0) {
+                try {
+                    wait = com.zenith.feature.queue.Queue.getQueueWait(pos);
+                    if (wait < 0 || wait > 86400L * 7) wait = -1L;
+                } catch (Throwable ignored) {
+                    // ETA 公式未加载时会 NPE，忽略即可
+                }
+            }
+
+            long online = -1L;
+            try {
+                online = px.getOnlineTimeSeconds();
+            } catch (Throwable ignored) {
+            }
+
+            sb.append(",\"q\":{\"in\":").append(inQueue)
+                .append(",\"pos\":").append(pos)
+                .append(",\"prio\":").append(prio)
+                .append(",\"total\":").append(total)
+                .append(",\"wait\":").append(wait)
+                .append(",\"online\":").append(online)
+                .append(",\"conn\":").append(px.isConnected())
+                .append('}');
+        } catch (Throwable t) {
+            sb.append(",\"q\":null");
+        }
     }
 
     private static long digits(String line) {

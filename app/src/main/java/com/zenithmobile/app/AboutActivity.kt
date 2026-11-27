@@ -53,6 +53,8 @@ class AboutActivity : AppCompatActivity() {
 
         sections.forEach { (title, body) -> addSection(title, body) }
 
+        addGroupCard()
+
         val ver = runCatching {
             packageManager.getPackageInfo(packageName, 0).versionName
         }.getOrNull().orEmpty()
@@ -62,6 +64,50 @@ class AboutActivity : AppCompatActivity() {
             "App $ver · 内置 ZenithProxy ${Prefs.channelVersion}\n" +
                 "内嵌 OpenJDK 25 · ARM64（只支持 arm64 手机）"
         )
+    }
+
+    /** 群号做成独立卡片：装完 App 的人不用回群里找，直接在这儿能看到、能复制 */
+    private fun addGroupCard() {
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = ContextCompat.getDrawable(this@AboutActivity, R.drawable.bg_card)
+            setPadding(dp(14), dp(12), dp(14), dp(12))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(8) }
+        }
+
+        card.addView(TextView(this).apply {
+            text = "QQ 群"
+            setTextColor(ContextCompat.getColor(this@AboutActivity, R.color.text))
+            textSize = 13.5f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+        })
+
+        card.addView(TextView(this).apply {
+            text = "$QQ_GROUP\n装包、版本更新、某个服务器连不上，都在群里说。"
+            setTextColor(ContextCompat.getColor(this@AboutActivity, R.color.accent))
+            textSize = 15f
+            setTypeface(android.graphics.Typeface.MONOSPACE, android.graphics.Typeface.BOLD)
+            setPadding(0, dp(5), 0, 0)
+        })
+
+        card.addView(TextView(this).apply {
+            text = "点这里复制群号"
+            setTextColor(ContextCompat.getColor(this@AboutActivity, R.color.text_dim))
+            textSize = 11.5f
+            setPadding(0, dp(6), 0, 0)
+            setOnClickListener {
+                val cm = getSystemService(android.content.ClipboardManager::class.java)
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("qq group", QQ_GROUP))
+                android.widget.Toast.makeText(
+                    this@AboutActivity, "群号已复制，去 QQ 搜索加入", android.widget.Toast.LENGTH_SHORT
+                ).show()
+            }
+        })
+
+        b.llAbout.addView(card)
     }
 
     private fun addSection(title: String, body: String) {
@@ -95,4 +141,8 @@ class AboutActivity : AppCompatActivity() {
     }
 
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
+
+    companion object {
+        private const val QQ_GROUP = "1137754644"
+    }
 }
